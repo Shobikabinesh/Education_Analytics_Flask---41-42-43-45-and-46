@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Education Analytics Dashboard</title>
+</head>
+<body>
+    <h1>Education Analytics Dashboard</h1>
+    <ul>
+        <li><a href="/performance">Student Performance</a></li>
+        <li><a href="/dropout">Dropout Analysis</a></li>
+        <li><a href="/sentiment">Course Feedback Sentiment</a></li>
+        <li><a href="/engagement">Online Learning Engagement</a></li>
+        <li><a href="/placement">Placement Trend Analysis</a></li>
+    </ul>
+    <hr>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li style="color:red;">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</body>
+</html>

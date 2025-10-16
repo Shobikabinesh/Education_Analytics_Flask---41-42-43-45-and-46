@@ -1,0 +1,33 @@
+<!-- templates/placement.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <input type="submit" value="Upload CSV">
+</form>
+
+{% if results %}
+<h3>Sample Data</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        {% for col in results[0].keys() %}
+        <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in results %}
+    <tr>
+        {% for value in row.values() %}
+        <td>{{ value }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if plot_url %}
+<h3>CGPA vs Placement</h3>
+<img src="data:image/png;base64,{{ plot_url }}">
+{% endif %}
+{% endblock %}
